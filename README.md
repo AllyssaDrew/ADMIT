@@ -123,6 +123,37 @@ adm_threshold(global_Q$AFR, curve = cur, eps0 = eps)
 Simulate genome-wide: the window is set where focal tracts are rarest, and a single chromosome holds
 too few of them to measure reliability there.
 
+## The covariates of the scan
+
+The second decision of an ADM scan is what to adjust for. `adm_covariates()` builds the covariates for each
+tested chromosome: the user's covariates, a cubic in the global share of the tested ancestry, indicators of
+individuals of almost one ancestry, the global shares of the other ancestries, and principal components made
+orthogonal to all of these. Every global share is computed without the chromosome under test (`adm_loco()`),
+because whole-genome ancestry contains the chromosome being tested. At each window, the local ancestry of the
+other ancestries is added and only the tested ancestry is tested (`adm_test()`).
+
+```r
+g    <- adm_loco(q_chr)                                   # shares per chromosome -> with and without each
+thr  <- adm_threshold(g$q[, "AFR"], curve = "AFR")        # whom to include
+cov  <- adm_covariates(g, focal = "AFR", reference = "EUR",
+                       base = data.frame(age, sex, batch), pcs = pcs, cut = thr)
+keep <- cov$include
+
+# relatedness: a null model fitted once per trait, for example with GENESIS
+# nm <- fitNullModel(..., covars = <columns of cov$X_null>, cov.mat = grm)
+
+res <- adm_test(y[keep], cov$X[["6"]],                    # all windows of chromosome 6
+                L = L_afr[keep, ], L_other = list(SAS = L_sas[keep, ]),
+                transform = nm$cholSigmaInv)              # NULL without relatives
+
+adm_confounding(cov, traits)                              # strength of ancestry confounding in your traits
+```
+
+The model was tested on simulated traits with confounders of known strength. `adm_confounding()` measures the
+strength of the same confounders in your traits, so that you can see whether your cohort lies within the tested
+range. ADMIT does not fit the mixed model or set the genome-wide threshold; the vignette shows how it works with
+GENESIS and STEAM: `vignette("calibrated-adm", package = "ADMIT")`.
+
 ## Main functions
 
 | function | purpose |
@@ -134,8 +165,13 @@ too few of them to measure reliability there.
 | `adm_rescale()` | transfer a curve to another caller via ε₀ |
 | `adm_holdout()`, `adm_simulate()`, `adm_score()` | calibrate a curve for a new caller |
 | `adm_reliability()` | closed-form reliability as a function of q and ε₀ |
+| `adm_loco()` | global ancestry computed without each chromosome |
+| `adm_covariates()` | covariates of the scan for each tested chromosome |
+| `adm_test()` | test of local ancestry at each window, given the other ancestries |
+| `adm_confounding()` | strength of ancestry confounding in your traits |
 
-A worked example is in the vignette: `vignette("admit", package = "ADMIT")`.
+Worked examples are in the vignettes: `vignette("admit", package = "ADMIT")` for the inclusion window and
+`vignette("calibrated-adm", package = "ADMIT")` for a complete scan.
 
 ## Citation
 

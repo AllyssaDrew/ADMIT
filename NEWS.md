@@ -1,3 +1,21 @@
+# ADMIT 0.5.0
+
+* New: the covariate model of the scan. `adm_loco()` returns global ancestry computed without each chromosome.
+  `adm_covariates()` builds, for each tested chromosome, the covariates of five nested models: a linear term in
+  the global share of the tested ancestry, its square and cube, indicators of individuals of almost one ancestry,
+  the global shares of the other ancestries, and (at the time of testing) their local ancestry at the window.
+  Principal components enter after the other covariates have been regressed out of them. A sixth model, with
+  whole-genome ancestry, is offered for comparison only.
+* New: `adm_test()` tests local ancestry at a set of windows given these covariates and the local ancestry of the
+  other ancestries. It takes an optional transformation from a mixed model (for example `cholSigmaInv` of a
+  GENESIS null model) and computes P values on the logarithmic scale.
+* New: `adm_confounding()` measures, in the user's traits, the strength of the three confounders on which the
+  model was tested, and compares the largest with the weakest simulated strength.
+* New vignette, "A calibrated admixture-mapping scan with ADMIT and GENESIS", which goes through a complete scan.
+* On the UK Biobank African-ancestry scan, `adm_covariates()` with `adm_test()` reproduces the estimates of the
+  published analysis to 1e-14, and `adm_confounding()` reproduces its table of confounder strengths.
+* No change to any result of the existing functions.
+
 # ADMIT 0.4.2
 
 * `adm_efficiency()` accepts a curve by name (`curve = "AFR"` or `"SAS"`), as `adm_threshold()` does and as the

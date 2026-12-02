@@ -1,6 +1,6 @@
 Package: ADMIT
 Title: ADMixture-mapping Inclusion Threshold
-Version: 0.4.2
+Version: 0.5.0
 Authors@R: person("Zeyu", "Gan", email = "ganzeyu@unc.edu", role = c("aut", "cre"))
 Description: Chooses the global-ancestry window for an admixture-mapping cohort from the
     local-ancestry caller's own error rate, instead of by convention. An individual raises the
@@ -11,7 +11,9 @@ Description: Chooses the global-ancestry window for an admixture-mapping cohort 
     estimation-optimal cuts with the efficiency cost of any other cut, and reports how many
     unadmixed individuals each cut admits. Reliability curves measured against held-out-founder
     truth are supplied and can be rescaled to another caller; a caller the package has not seen can
-    be calibrated from scratch.
+    be calibrated from scratch. The package also builds the covariates of the scan, with global
+    ancestry computed without the chromosome under test, tests local ancestry at each window, and
+    measures the strength of ancestry confounding in the user's traits.
 License: MIT + file LICENSE
 URL: https://github.com/AllyssaDrew/ADMIT
 BugReports: https://github.com/AllyssaDrew/ADMIT/issues
