@@ -21,7 +21,7 @@ your cohort.
 
 ```r
 # install.packages("remotes")
-remotes::install_github("AllyssaDrew/ADMIT")
+remotes::install_github("AllyssaDrew/ADMIT", build_vignettes = TRUE)
 ```
 
 ADMIT is written in base R (R ≥ 4.0) and has no compiled dependencies.
@@ -152,7 +152,7 @@ adm_confounding(cov, traits)                              # strength of ancestry
 The model was tested on simulated traits with confounders of known strength. `adm_confounding()` measures the
 strength of the same confounders in your traits, so that you can see whether your cohort lies within the tested
 range. ADMIT does not fit the mixed model or set the genome-wide threshold; the vignette shows how it works with
-GENESIS and STEAM: `vignette("calibrated-adm", package = "ADMIT")`.
+GENESIS and STEAM: [A calibrated admixture-mapping scan with ADMIT and GENESIS](docs/calibrated-adm.md).
 
 ## Main functions
 
@@ -170,8 +170,15 @@ GENESIS and STEAM: `vignette("calibrated-adm", package = "ADMIT")`.
 | `adm_test()` | test of local ancestry at each window, given the other ancestries |
 | `adm_confounding()` | strength of ancestry confounding in your traits |
 
-Worked examples are in the vignettes: `vignette("admit", package = "ADMIT")` for the inclusion window and
-`vignette("calibrated-adm", package = "ADMIT")` for a complete scan.
+## Tutorials
+
+| tutorial | read online | in R |
+|---|---|---|
+| Choosing the inclusion window | [docs/admit.md](docs/admit.md) | `vignette("admit", package = "ADMIT")` |
+| A calibrated admixture-mapping scan with ADMIT and GENESIS | [docs/calibrated-adm.md](docs/calibrated-adm.md) | `vignette("calibrated-adm", package = "ADMIT")` |
+
+The online versions show the code with its output and figures. The vignettes are available in R when the package
+is installed with `build_vignettes = TRUE`.
 
 ## Citation
 
