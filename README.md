@@ -107,6 +107,14 @@ variance than real calls show, and `call_var` replaces the assumed value by the 
 
 ## Calibrating a curve for your own caller
 
+Calibration is expensive, and most users do not need it. The cost is the caller, run on simulated genomes
+across the whole genome, not the functions of this package. Our calibration of FLARE for one pair of
+ancestries took 110 jobs (22 chromosomes, each in five folds) of 8 cores and up to 16 GB of memory, with
+a median of 52 minutes per job, about 760 core-hours in total. If your caller and reference panel are
+comparable to those of a shipped curve, use that curve (table above); if only the background rate of
+false calls differs, measure ε₀ in your cohort and use `adm_rescale()`. Calibrate your own curve only for
+a caller or reference panel that the shipped curves do not cover.
+
 ```r
 split <- adm_holdout(ref_pop, frac = 0.25)            # founders the caller will not see
 
