@@ -67,12 +67,12 @@ genomes of known ancestry, built genome-wide from individuals that the
 caller’s reference panel does not contain. For RFMix 2 with a
 446-individual, five-ancestry HGDP + 1000 Genomes reference there are
 two, African and South Asian ancestry on a European background (5,489
-and 5,563 genomes). For FLARE 0.6.0 with a 3,201-individual reference
-there are five: African ancestry on a European background (6,500
-genomes), South Asian ancestry on a European and on an African
-background (6,486 and 2,997) and Indigenous American ancestry on a
-European and on an African background (2,967 and 904). A curve belongs
-to a caller, a reference panel and a pair of ancestries:
+and 5,563 genomes). For FLARE 0.6.0 with the reference panel released by
+All of Us (2,876 individuals) there are five: African ancestry on a
+European background (6,500 genomes), South Asian ancestry on a European
+and on an African background (6,486 and 3,000) and Indigenous American
+ancestry on a European and on an African background (2,981 and 835). A
+curve belongs to a caller, a reference panel and a pair of ancestries:
 
 ``` r
 head(adm_curve("AFR"), 4)            # RFMix by default; adm_curve("AFR", caller = "FLARE") for FLARE
@@ -109,20 +109,19 @@ for one caller can be moved toward another by rescaling global ancestry
 with the ratio of their background rates. This is an approximation, and
 the two shipped curves for African ancestry show how far it reaches.
 They were measured with different reference panels, and their ε₀ differ
-2.3-fold (5.1 × 10⁻⁴ for RFMix and 1.16 × 10⁻³ for FLARE):
+3.0-fold (5.1 × 10⁻⁴ for RFMix and 1.56 × 10⁻³ for FLARE):
 
 | q/ε₀               | 1.5   | 7.5   | 38    | 150   |
 |--------------------|-------|-------|-------|-------|
 | reliability, RFMix | 0.204 | 0.780 | 0.959 | 0.971 |
-| reliability, FLARE | 0.021 | 0.632 | 0.938 | 0.978 |
+| reliability, FLARE | 0.029 | 0.658 | 0.940 | 0.983 |
 
 On the rescaled axis the two curves agree where global ancestry is high
-and differ where it is low (median difference 0.06). The window is less
-sensitive than the curve. On the UK Biobank distribution of global
-ancestry, and judged by FLARE’s own curve, a FLARE user who chooses the
-window from the rescaled RFMix curve retains an efficiency of 0.908,
-against 0.914 from FLARE’s own curve and 0.855 from the RFMix curve
-without rescaling:
+and differ where it is low. The window is less sensitive than the curve.
+On the UK Biobank distribution of global ancestry, and judged by FLARE’s
+own curve, a FLARE user who chooses the window from the rescaled RFMix
+curve retains an efficiency of 0.925, against 0.929 from FLARE’s own
+curve and 0.854 from the RFMix curve without rescaling:
 
 ``` r
 cur <- adm_rescale(adm_curve("AFR"), eps0_to = eps)

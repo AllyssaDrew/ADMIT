@@ -1,3 +1,18 @@
+# ADMIT 0.5.1
+
+* The FLARE curves are re-measured with the reference panel that All of Us has released (2,912 individuals of HGDP
+  and 1000 Genomes, of which the 2,876 present in the public phased callset were used) and with its settings (no
+  re-estimation of the model parameters). They replace the curves measured with a 3,201-individual panel that had
+  been reconstructed before the release. The simulated genomes and the held-out individuals are unchanged.
+  African ancestry: reliability 0.61 at an estimated global ancestry of 1% (0.68 before) and 0.97 at 10% (unchanged);
+  background rate of false calls 1.56e-3 (1.16e-3 before). Indigenous American ancestry on a European background:
+  0.77 at 1% (0.61 before) and 0.97 at 10% (0.89 before). South Asian ancestry on a European background: plateau 0.81
+  (0.84 before).
+* The illustration of `adm_rescale()` in the README and the vignette is recomputed with the new curves: the RFMix and
+  FLARE curves for African ancestry differ 3.0-fold in background rate; the window chosen from the rescaled RFMix
+  curve retains an efficiency of 0.925, against 0.929 from FLARE's own curve and 0.854 without rescaling.
+* README: the cost of calibrating a curve.
+
 # ADMIT 0.5.0
 
 * New: the covariate model of the scan. `adm_loco()` returns global ancestry computed without each chromosome.

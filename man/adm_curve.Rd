@@ -34,10 +34,11 @@ Two callers are shipped.
   mosaics of gnomAD individuals absent from that reference, on a north-west European background (5,489 for
   African and 5,563 for South Asian ancestry), single pulse T = 8 generations, reliability measured over RFMix
   windows (since 0.4.0; earlier versions used 3,600 held-out-founder mosaics per ancestry and genotyped sites).
-  `FLARE` is FLARE 0.6.0 against a 3,201-sample 5-way reference matching the All of Us setup:
-  16,000 mosaics, founders held out in five rotating folds with their 1000 Genomes relatives removed,
-  q covering the whole 0-1 range, validated against the real 52,639-participant UK Biobank cohort
-  run through the same FLARE setup.
+  `FLARE` is FLARE 0.6.0 against the 5-way reference panel released by All of Us (2,912 HGDP+1kGP samples, of
+  which the 2,876 present in the public phased callset were used), without re-estimation of the model
+  parameters as in All of Us: 16,000 mosaics, founders held out in five rotating folds with their 1000 Genomes
+  relatives removed, q covering the whole 0-1 range (since 0.5.1; earlier versions used a 3,201-sample panel
+  reconstructed before the release).
 
   The American curves come from a third arm, 8,000 mosaics, and are shipped WITHOUT an `eps0`, so
   [adm_rescale()] refuses them. `adm_eps0()`'s reference rule keeps individuals who are more than 99% of one

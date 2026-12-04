@@ -1,4 +1,6 @@
-# Build the shipped curves: the original RFMix pair plus the FLARE curves measured in 2026-11.
+# Build the shipped curves: the RFMix pair plus the FLARE curves.
+# FLARE curves since 0.5.1 (2026-12): the same mosaics as before, called against the reference panel RELEASED by All of Us
+# (lai_sim/data_rel, data_rel2, data_rel3), replacing the panel reconstructed in 2026-11 (lai_sim/data_aou*).
 # Run from the ADMIT package root with the simulation outputs available.
 suppressPackageStartupMessages(library(data.table))
 S <- "/proj/xihaoli_lab/users/ganzeyu/UKB-admixture_mapping/local_ans_pipeline/Admixture_Mapping/Framework/AM52k/lai_sim"
@@ -15,12 +17,12 @@ RF[, `:=`(caller = "RFMix", background = "European")]
 ## eps0 by the adm_eps0() rule (mean called focal share among mosaics above 0.99 in another ancestry), data_gf/eps0.tsv
 e_rf <- fread(file.path(S, "data_gf/eps0.tsv"))[eur_src == "NWEUR", .(focal, eps0 = eps0_admit)]
 
-## ---- the FLARE curves (AoU-style reference; arms A and B) ----
-FL <- fread(file.path(S, "data_aou/final_curves.tsv"))[cohort == "AoU" & focal == "AFR"]
+## ---- the FLARE curves (reference panel released by All of Us; arms A and B) ----
+FL <- fread(file.path(S, "data_rel/final_curves.tsv"))[cohort == "AoU" & focal == "AFR"]
 FL[, `:=`(caller = "FLARE", background = "European")]
-SB <- fread(file.path(S, "data_aou/final_sas_by_background.tsv"))
+SB <- fread(file.path(S, "data_rel/final_sas_by_background.tsv"))
 SB[, `:=`(focal = "SAS", caller = "FLARE", background = bg)][, bg := NULL]
-G <- fread(file.path(S, "data_aou/final_individuals.tsv"))
+G <- fread(file.path(S, "data_rel/final_individuals.tsv"))
 
 ## ---- the American curves (arm C) ----
 ## Only the Indigenous-American estimand is shipped. The other one built, AMR_PANEL, takes the whole AMR
@@ -28,7 +30,7 @@ G <- fread(file.path(S, "data_aou/final_individuals.tsv"))
 ## and its reliability FALLS as true ancestry rises (0.83 at q = 0.05 down to 0.40 at 0.39), because a Latino
 ## founder's European segments are counted as American truth and then correctly called European. That is an
 ## incoherent estimand, not a measurement of the caller, so it is documented and not shipped.
-AM <- fread(file.path(S, "data_aou3/amr_curves.tsv"))[focal == "AMR_NAM"]
+AM <- fread(file.path(S, "data_rel3/amr_curves.tsv"))[focal == "AMR_NAM"]
 AM[, `:=`(focal = "AMR", caller = "FLARE",
           background = fifelse(background == "AFR", "African", "European"))]
 
@@ -64,9 +66,10 @@ attr(adm_curves, "eps0") <- eps
 attr(adm_curves, "source") <- paste(
   "RFMix 2 and FLARE 0.6.0 against HGDP+1kGP references, scored on genome-wide mosaics of held-out founders.",
   "RFMix: the 5-way 446-sample reference used in UK Biobank; gnomAD-founder mosaics on a north-west European background (AFR 5,489, SAS 5,563), reliability over RFMix windows.",
-  "FLARE: a 3,201-sample 5-way reference (AFR/AMR/EAS/EUR/SAS) matching the All of Us setup, 16,000 mosaics,",
-  "founders held out in 5 rotating folds with their 1000 Genomes relatives removed, T = 8, q over the whole 0-1 range.",
-  "Validated against the real 52,639-participant UK Biobank cohort run through the same FLARE setup.")
+  "FLARE: the 5-way reference panel released by All of Us (2,912 HGDP+1kGP samples, of which the 2,876 present in the",
+  "public phased callset were used; AFR 869, AMR 110, EAS 761, EUR 731, SAS 405), em=false as in All of Us, 16,000 mosaics",
+  "plus 8,000 for the American curves, founders held out in rotating folds with their 1000 Genomes relatives removed,",
+  "T = 8, q over the whole 0-1 range.")
 save(adm_curves, file = "R/sysdata.rda", compress = "xz")
 cat(sprintf("\nshipped %d rows\n", nrow(adm_curves)))
 print(as.data.table(adm_curves)[, .(bins = .N, min_q = signif(min(q_hat), 3), max_rho = round(max(rho), 3)),

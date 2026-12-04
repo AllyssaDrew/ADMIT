@@ -77,11 +77,11 @@ known ancestry built genome-wide from individuals that the caller's reference pa
 |---|---|---|---|
 | RFMix 2 | 446 individuals, five ancestries, HGDP + 1000 Genomes | African (European) | 5,489 |
 | | | South Asian (European) | 5,563 |
-| FLARE 0.6.0 | 3,201 individuals, five ancestries, HGDP + 1000 Genomes | African (European) | 6,500 |
+| FLARE 0.6.0 | the panel released by All of Us: 2,876 individuals, five ancestries, HGDP + 1000 Genomes | African (European) | 6,500 |
 | | | South Asian (European) | 6,486 |
-| | | South Asian (African) | 2,997 |
-| | | Indigenous American (European) | 2,967 |
-| | | Indigenous American (African) | 904 |
+| | | South Asian (African) | 3,000 |
+| | | Indigenous American (European) | 2,981 |
+| | | Indigenous American (African) | 835 |
 
 A curve belongs to a caller, a reference panel and a pair of ancestries. Three routes are available:
 
@@ -93,10 +93,10 @@ A curve belongs to a caller, a reference panel and a pair of ancestries. Three r
 | a new caller or reference panel | calibrate your own curve (below) |
 
 Rescaling slides a curve along q by the ratio of two background rates. It is an approximation. The
-shipped RFMix and FLARE curves for African ancestry, whose ε₀ differ 2.3-fold, illustrate its reach:
+shipped RFMix and FLARE curves for African ancestry, whose ε₀ differ 3.0-fold, illustrate its reach:
 on the UK Biobank distribution of global ancestry, and judged by FLARE's own curve, the window chosen
-from the rescaled RFMix curve retains an efficiency of 0.908, against 0.914 from FLARE's own curve and
-0.855 from the RFMix curve without rescaling. The rescaled curve still differs from the measured one
+from the rescaled RFMix curve retains an efficiency of 0.925, against 0.929 from FLARE's own curve and
+0.854 from the RFMix curve without rescaling. The rescaled curve still differs from the measured one
 where global ancestry is lowest, so calibrate directly when the window matters.
 
 **Step 3. Compute the window.** `adm_threshold()` returns both optima, the efficiency and number of
